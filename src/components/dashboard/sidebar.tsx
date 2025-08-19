@@ -40,9 +40,20 @@ const menuItems = [
 
 export function Sidebar({ isCollapsed, onToggle, currentPage, onPageChange }: SidebarProps) {
   return (
-    <div className={`fixed left-0 top-0 h-full z-50 transition-all duration-300 ease-in-out ${
-      isCollapsed ? 'w-16' : 'w-64'
-    }`}>
+    <>
+      {/* Mobile backdrop */}
+      {!isCollapsed && (
+        <div 
+          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40 lg:hidden"
+          onClick={onToggle}
+        />
+      )}
+      
+      <div className={`fixed left-0 top-0 h-full z-50 transition-all duration-300 ease-in-out ${
+        isCollapsed ? 'w-16' : 'w-64'
+      } ${
+        isCollapsed ? '-translate-x-full lg:translate-x-0' : 'translate-x-0'
+      } ${isCollapsed ? 'w-0 lg:w-16' : 'w-64'}`}>
       {/* Backdrop blur overlay */}
       <div className="absolute inset-0 bg-white/10 backdrop-blur-xl border-r border-white/20 shadow-2xl" />
       
@@ -111,5 +122,6 @@ export function Sidebar({ isCollapsed, onToggle, currentPage, onPageChange }: Si
         </div>
       </div>
     </div>
+    </>
   );
 }

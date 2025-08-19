@@ -287,7 +287,7 @@ export function AnalyticsPage() {
       )}
 
       {currentView === 'table' && (
-        <div className="creative-card p-8">
+        <div className="creative-card p-8 text-primary-foreground">
           <h3 className="text-xl font-bold text-slate-800 mb-6">Analytics Data Table</h3>
           <Table>
             <TableHeader>

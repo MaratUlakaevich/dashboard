@@ -67,9 +67,9 @@ const workflowSteps = [
 
 export function OverviewPage() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 mt-36 sm:mt-0">
       {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="stats-card group hover:scale-105 transition-transform">
           <div className="flex items-center justify-between mb-4">
             <div className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center">
@@ -140,24 +140,24 @@ export function OverviewPage() {
       </div>
 
       {/* Workflow Process */}
-      <div className="creative-card p-8">
-        <div className="flex items-center justify-between mb-8">
+      <div className="creative-card p-4 sm:p-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 space-y-4 sm:space-y-0">
           <div>
-            <h2 className="text-2xl font-bold text-slate-800 mb-2">Project Workflow</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-800 mb-2">Project Workflow</h2>
             <p className="text-slate-600">Track the progress of your current projects</p>
           </div>
-          <Button size="sm" className="bg-indigo-600 text-slate-100 hover:bg-indigo-700">
+          <Button size="sm" className="bg-indigo-600 text-slate-100 hover:bg-indigo-700 w-full sm:w-auto">
             <Plus className="w-4 h-4 mr-2" />
             New Project
           </Button>
         </div>
 
         <div className="relative">
-          <div className="flex items-center justify-between">
+          <div className={`flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-4 sm:space-y-0 sm:space-x-4 overflow-x-auto scrollbar-hidden`}>
             {workflowSteps.map((step, index) => (
               <div key={step.id} className="flex flex-col items-center relative">
                 {/* Step */}
-                <div className={`process-step w-48 ${
+                <div className={`process-step w-full sm:w-48 ${
                   step.status === 'completed' ? 'border-green-500 bg-green-50' :
                   step.status === 'in-progress' ? 'border-blue-500 bg-blue-50' :
                   'border-slate-200 bg-slate-50'
@@ -199,9 +199,16 @@ export function OverviewPage() {
 
                 {/* Connection Line */}
                 {index < workflowSteps.length - 1 && (
-                  <div className="absolute top-8 left-full w-12 h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 z-10">
-                    <div className="absolute right-0 top-1/2 w-2 h-2 bg-indigo-500 rounded-full transform -translate-y-1/2"></div>
-                  </div>
+                  <>
+                    {/* Desktop connection line */}
+                    <div className="hidden sm:block absolute top-8 left-full w-12 h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 z-10">
+                      <div className="absolute right-0 top-1/2 w-2 h-2 bg-indigo-500 rounded-full transform -translate-y-1/2"></div>
+                    </div>
+                    {/* Mobile connection line */}
+                    <div className="sm:hidden absolute top-full left-1/2 w-0.5 h-8 bg-gradient-to-b from-indigo-500 to-purple-500 z-10 transform -translate-x-1/2">
+                      <div className="absolute bottom-0 left-1/2 w-2 h-2 bg-indigo-500 rounded-full transform -translate-x-1/2"></div>
+                    </div>
+                  </>
                 )}
               </div>
             ))}
@@ -223,7 +230,7 @@ export function OverviewPage() {
               Trending Up
             </Badge>
           </div>
-          <ResponsiveContainer width="100%" height={300}>
+          <ResponsiveContainer width="100%" height={200}>
             <AreaChart data={performanceData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis dataKey="name" axisLine={false} tickLine={false} />
@@ -247,18 +254,18 @@ export function OverviewPage() {
 
         {/* Department Distribution */}
         <div className="creative-card p-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between mb-6 gap-2">
             <div>
               <h3 className="text-xl font-bold text-slate-800">Department Distribution</h3>
               <p className="text-sm text-slate-600">Employee distribution across departments</p>
             </div>
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" className="text-primary-foreground shadow">
               <ArrowRight className="w-4 h-4 mr-2" />
               View Details
             </Button>
           </div>
-          <div className="flex items-center gap-8">
-            <ResponsiveContainer width="60%" height={200}>
+          <div className="flex flex-col sm:flex-row items-center gap-2">
+            <ResponsiveContainer width="70%" height={200}>
               <PieChart>
                 <Pie
                   data={departmentData}

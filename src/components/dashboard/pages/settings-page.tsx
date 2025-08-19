@@ -94,18 +94,18 @@ export function SettingsPage() {
           </div>
 
           {/* Quick Actions */}
-          <div className="creative-card p-6">
+          <div className="creative-card p-6 text-primary-foreground">
             <h3 className="text-lg font-semibold text-slate-800 mb-4">Quick Actions</h3>
             <div className="space-y-3">
-              <Button variant="outline" className="w-full justify-start">
+              <Button variant="outline" className="w-full justify-start shadow">
                 <RefreshCw className="w-4 h-4 mr-2" />
                 Reset Preferences
               </Button>
-              <Button variant="outline" className="w-full justify-start">
+              <Button variant="outline" className="w-full justify-start shadow">
                 <Database className="w-4 h-4 mr-2" />
                 Export Data
               </Button>
-              <Button variant="outline" className="w-full justify-start text-red-600 border-red-200 hover:bg-red-50">
+              <Button variant="outline" className="w-full justify-start text-red-600 border-red-200 hover:bg-red-50 shadow">
                 <Shield className="w-4 h-4 mr-2" />
                 Security Audit
               </Button>

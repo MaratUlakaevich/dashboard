@@ -66,7 +66,7 @@ export function HelpPage() {
       {/* Support Channels */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         {supportChannels.map((channel) => (
-          <Card key={channel.id} className="creative-card transition-colors cursor-pointer">
+          <Card key={channel.id} className="creative-card transition-colors cursor-pointer text-primary-foreground">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-blue-500/20 rounded-lg">
@@ -80,10 +80,10 @@ export function HelpPage() {
             </CardHeader>
             <CardContent className="space-y-3">
               <div>
-                <p className="text-sm text-slate-300">{channel.contact}</p>
+                <p className="text-sm text-slate">{channel.contact}</p>
                 <div className="flex items-center gap-1 mt-1">
-                  <Clock className="w-3 h-3 text-slate-500" />
-                  <span className="text-xs text-slate-300">{channel.available}</span>
+                  <Clock className="w-3 h-3 text-slate" />
+                  <span className="text-xs text-slate">{channel.available}</span>
                 </div>
               </div>
               <Button size="sm" className="w-full bg-blue-600 text-slate-100 hover:bg-blue-700">

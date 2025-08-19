@@ -62,11 +62,14 @@ export function Dashboard() {
           currentPage={currentPage}
           isSidebarCollapsed={isSidebarCollapsed}
           onNavigate={setCurrentPage}
+          onToggleSidebar={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
         />
 
         {/* Main Content */}
         <div 
-          className={`transition-all duration-500 ease-in-out ml-16 pt-4 px-6 pb-6`}
+          className={`transition-all duration-500 ease-in-out ${
+            isSidebarCollapsed ? 'ml-0' : 'ml-64'
+          } lg:ml-16 pt-4 px-4 sm:px-6 pb-6`}
         >
           {renderPage()}
         </div>
