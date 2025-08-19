@@ -28,7 +28,6 @@ interface SidebarProps {
 const menuItems = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'dynamic', label: 'Dynamic Dashboard', icon: Sliders },
-  { id: 'height-examples', label: 'Height Examples', icon: BarChart3 },
   { id: 'employees', label: 'Employees', icon: Users },
   { id: 'departments', label: 'Departments', icon: Building2 },
   { id: 'systems', label: 'Systems', icon: Server },

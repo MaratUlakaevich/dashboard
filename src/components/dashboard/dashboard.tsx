@@ -14,7 +14,6 @@ import { TasksPage } from './pages/tasks-page';
 import { SettingsPage } from './pages/settings-page';
 import { HelpPage } from './pages/help-page';
 import { DynamicDashboard } from './pages/DynamicDashboard';
-import { HeightExamples } from './widgets/HeightExamples';
 
 export function Dashboard() {
   const [currentPage, setCurrentPage] = useState('overview');
@@ -26,8 +25,6 @@ export function Dashboard() {
         return <OverviewPage />;
       case 'dynamic':
         return <DynamicDashboard />;
-      case 'height-examples':
-        return <HeightExamples />;
       case 'employees':
         return <EmployeesPage />;
       case 'departments':
