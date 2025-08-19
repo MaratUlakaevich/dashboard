@@ -1,36 +1,169 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Enterprise Dashboard
 
-## Getting Started
+## 🚀 Современный Dashboard для Мониторинга Организации
 
-First, run the development server:
+Это демонстрационное приложение представляет собой полнофункциональный enterprise dashboard для мониторинга всех аспектов деятельности организации. Разработано с использованием современных технологий для обеспечения максимальной производительности и удобства использования.
+
+## ✨ Ключевые Особенности
+
+### 📊 Комплексный Мониторинг
+- **Overview Dashboard** - Общий обзор всех ключевых метрик
+- **Employee Management** - Управление сотрудниками и их данными
+- **Department Analytics** - Мониторинг департаментов и их эффективности
+- **System Monitoring** - Отслеживание состояния IT-инфраструктуры
+- **Security Center** - Централизованное управление безопасностью
+- **Task Management** - Kanban-доска для управления задачами
+- **Analytics & Reporting** - Детальная аналитика и отчеты
+
+### 🎨 Современный UX/UI
+- **Темная тема** - Современный и удобный для глаз интерфейс
+- **Адаптивный дизайн** - Отлично работает на всех устройствах
+- **Интерактивные графики** - Recharts для визуализации данных
+- **Анимации** - Плавные переходы и микро-интерактивность
+- **Глассморфизм** - Современные эффекты размытия и прозрачности
+
+### 🛠 Технологический Стек
+- **Next.js 14** - Современный React-фреймворк с App Router
+- **TypeScript** - Типизированный JavaScript для надежности
+- **Tailwind CSS** - Utility-first CSS фреймворк
+- **shadcn/ui** - Высококачественные компоненты
+- **Recharts** - Библиотека для создания графиков
+- **Lucide Icons** - Современные иконки
+
+## 🎯 Функциональные Модули
+
+### 1. Overview Dashboard
+- KPI карточки с ключевыми метриками
+- Интерактивные графики производительности
+- Распределение по департаментам
+- Мониторинг активных проектов
+- Статус безопасности
+- Недавняя активность
+
+### 2. Employee Management
+- Таблица сотрудников с поиском и фильтрацией
+- Статистика по статусам сотрудников
+- Детальные профили сотрудников
+- Аватары и статусы
+
+### 3. Department Overview
+- Карточки департаментов с метриками
+- Показатели производительности
+- Бюджеты и ресурсы
+- Количество проектов и задач
+
+### 4. System Monitoring
+- Мониторинг серверов и систем
+- Показатели производительности (CPU, память, диск)
+- Статусы системы в реальном времени
+- Uptime и доступность
+
+### 5. Security Center
+- Метрики безопасности
+- Журнал событий безопасности
+- Статусы защитных систем
+- Уровни критичности
+
+### 6. Task Management
+- Kanban-доска с drag-and-drop
+- Статистика задач
+- Приоритеты и назначения
+- Отслеживание прогресса
+
+### 7. Analytics Dashboard
+- Финансовая аналитика
+- Графики роста сотрудников
+- Ключевые показатели эффективности
+- Инсайты и рекомендации
+
+## 🚀 Запуск Приложения
 
 ```bash
+# Установка зависимостей
+npm install
+
+# Запуск в режиме разработки
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Сборка для продакшена
+npm run build
+
+# Запуск продакшен версии
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Приложение будет доступно по адресу: `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Структура Проекта
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── layout.tsx         # Главный layout
+│   ├── page.tsx           # Главная страница
+│   └── globals.css        # Глобальные стили
+├── components/
+│   ├── ui/                # shadcn/ui компоненты
+│   ├── dashboard/         # Основные компоненты dashboard
+│   │   ├── dashboard.tsx  # Главный компонент
+│   │   ├── sidebar.tsx    # Боковое меню
+│   │   ├── header.tsx     # Шапка
+│   │   ├── main-content.tsx # Основной контент
+│   │   └── pages/         # Страницы dashboard
+│   │       ├── overview-page.tsx
+│   │       ├── employees-page.tsx
+│   │       ├── departments-page.tsx
+│   │       ├── systems-page.tsx
+│   │       ├── security-page.tsx
+│   │       ├── tasks-page.tsx
+│   │       ├── analytics-page.tsx
+│   │       ├── settings-page.tsx
+│   │       └── help-page.tsx
+│   │
+│   └── theme-provider.tsx # Провайдер темы
+└── lib/
+    └── utils.ts           # Утилиты
+```
 
-## Learn More
+## 🎨 Дизайн-Система
 
-To learn more about Next.js, take a look at the following resources:
+### Цветовая Палитра
+- **Основной фон**: Градиент от slate-950 до slate-900
+- **Карточки**: slate-900/50 с backdrop-blur
+- **Акценты**: Синий (blue-600), Зеленый (green-500), Желтый (yellow-500)
+- **Текст**: Белый для заголовков, slate-300 для обычного текста
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Компоненты
+- **Карточки**: Полупрозрачные с размытием
+- **Навигация**: Боковая панель с активными состояниями
+- **Графики**: Кастомизированные под темную тему
+- **Формы**: Современные инпуты с фокусом
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 💼 Для Презентации
 
-## Deploy on Vercel
+Этот dashboard создан специально для демонстрации наших возможностей в разработке enterprise-решений. Он включает все необходимые элементы для мониторинга организации:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- ✅ Современный и профессиональный дизайн
+- ✅ Полнофункциональный интерфейс
+- ✅ Адаптивность для всех устройств
+- ✅ Высокая производительность
+- ✅ Масштабируемая архитектура
+- ✅ Готовность к интеграции с реальными системами
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🔧 Возможности Расширения
+
+Dashboard легко может быть расширен следующими функциями:
+- Интеграция с реальными API
+- Система аутентификации
+- Роли и права пользователей
+- Уведомления в реальном времени
+- Экспорт данных и отчетов
+- Многоязычная поддержка
+
+## 📞 Контакты
+
+Готовы обсудить разработку подобного решения для вашей организации? Свяжитесь с нами для получения подробной информации о сроках и стоимости реализации.
+
+---
+
+*Демонстрационный проект для презентации возможностей разработки enterprise dashboard решений*
