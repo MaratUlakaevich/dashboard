@@ -39,20 +39,20 @@ export interface WidgetConfig {
   isVisible: boolean;
 }
 
-// Widget sizes in CSS Grid
+// Widget sizes in CSS Grid (columns x rows)
 export const WIDGET_SIZES = {
-  small: 'col-span-1 row-span-1',      // 1x1
-  medium: 'col-span-2 row-span-1',     // 2x1  
-  large: 'col-span-2 row-span-2',      // 2x2
-  'extra-large': 'col-span-4 row-span-2' // 4x2
+  small: 'col-span-1',      // 1 колонка
+  medium: 'col-span-2',     // 2 колонки
+  large: 'col-span-3',      // 3 колонки
+  'extra-large': 'col-span-4' // 4 колонки (вся ширина)
 };
 
-// Widget heights in CSS
+// Widget heights in CSS Grid (rows)
 export const WIDGET_HEIGHTS = {
-  compact: 'h-32',      // 128px - Компактная высота для метрик
-  normal: 'h-48',       // 192px - Обычная высота
-  tall: 'h-64',         // 256px - Высокая для графиков
-  'extra-tall': 'h-80'  // 320px - Очень высокая для сложных виджетов
+  compact: 'row-span-1',      // 1 строка (128px)
+  normal: 'row-span-2',       // 2 строки (256px + отступ)
+  tall: 'row-span-3',         // 3 строки (384px + отступы)
+  'extra-tall': 'row-span-4'  // 4 строки (512px + отступы)
 };
 
 // Available widget types with their settings
@@ -165,6 +165,7 @@ export const WIDGET_TYPES = {
 
 // Default dashboard configuration
 export const DEFAULT_DASHBOARD_CONFIG: WidgetConfig[] = [
+  // Первый ряд - 4 маленьких виджета (1x1)
   {
     id: 'employees-total',
     type: 'stat-card',
@@ -236,12 +237,14 @@ export const DEFAULT_DASHBOARD_CONFIG: WidgetConfig[] = [
     },
     isVisible: true
   },
+  
+  // Второй ряд - средний виджет (2x2) + 2 маленьких (1x1)
   {
     id: 'performance-chart',
     type: 'chart-area',
     title: 'Performance chart',
-    size: 'large',
-    height: 'tall',
+    size: 'medium',
+    height: 'normal',
     position: { x: 0, y: 1 },
     dataSource: 'performance',
     settings: {
@@ -256,8 +259,8 @@ export const DEFAULT_DASHBOARD_CONFIG: WidgetConfig[] = [
     id: 'departments-pie',
     type: 'chart-pie',
     title: 'Employees distribution',
-    size: 'medium',
-    height: 'normal',
+    size: 'small',
+    height: 'compact',
     position: { x: 2, y: 1 },
     dataSource: 'departments',
     settings: {
@@ -268,32 +271,52 @@ export const DEFAULT_DASHBOARD_CONFIG: WidgetConfig[] = [
     isVisible: true
   },
   {
-    id: 'recent-tasks',
-    type: 'task-list',
-    title: 'Recent tasks',
-    size: 'medium',
-    height: 'normal',
-    position: { x: 0, y: 3 },
-    dataSource: 'tasks',
-    settings: {
-      limit: 5,
-      status: 'in-progress',
-      showAssignee: true
-    },
-    isVisible: true
-  },
-  {
     id: 'system-status',
     type: 'system-status',
     title: 'Systems status',
-    size: 'medium',
-    height: 'normal',
-    position: { x: 2, y: 3 },
+    size: 'small',
+    height: 'compact',
+    position: { x: 3, y: 1 },
     dataSource: 'systems',
     settings: {
       showOfflineOnly: false,
       groupByType: false,
       limit: 6
+    },
+    isVisible: true
+  },
+  
+  // Третий ряд - большой виджет (3x3) - начинается после performance-chart (2 строки)
+  {
+    id: 'recent-tasks',
+    type: 'task-list',
+    title: 'Recent tasks',
+    size: 'large',
+    height: 'tall',
+    position: { x: 0, y: 3 },
+    dataSource: 'tasks',
+    settings: {
+      limit: 8,
+      status: 'in-progress',
+      showAssignee: true
+    },
+    isVisible: true
+  },
+  
+  // Четвертый ряд - очень большой виджет (4x4) - начинается после recent-tasks (3 строки)
+  {
+    id: 'full-dashboard',
+    type: 'chart-area',
+    title: 'Full Dashboard Overview',
+    size: 'extra-large',
+    height: 'extra-tall',
+    position: { x: 0, y: 6 },
+    dataSource: 'performance',
+    settings: {
+      timeRange: '12m',
+      metric: 'revenue',
+      showGrid: true,
+      color: '#6366f1'
     },
     isVisible: true
   }
@@ -366,4 +389,33 @@ export const generateWidgetId = (type: WidgetType): string => {
   const timestamp = Date.now();
   const random = Math.random().toString(36).substr(2, 9);
   return `${type}-${timestamp}-${random}`;
+};
+
+// Calculate next available position for a widget
+export const calculateNextPosition = (
+  widgets: WidgetConfig[], 
+  size: WidgetSize, 
+  height: WidgetHeight
+): { x: number; y: number } => {
+  // Find the lowest occupied position
+  let maxY = 0;
+  
+  widgets.forEach(widget => {
+    const widgetEndY = widget.position.y + getRowSpan(height);
+    maxY = Math.max(maxY, widgetEndY);
+  });
+  
+  // Try to place at the bottom
+  return { x: 0, y: maxY };
+};
+
+// Helper function to get row span for height
+const getRowSpan = (height: WidgetHeight): number => {
+  switch (height) {
+    case 'compact': return 1;
+    case 'normal': return 2;
+    case 'tall': return 3;
+    case 'extra-tall': return 4;
+    default: return 1;
+  }
 };

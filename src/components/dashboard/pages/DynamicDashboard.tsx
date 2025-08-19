@@ -20,6 +20,9 @@ import {
   removeWidget,
   generateWidgetId,
   WIDGET_TYPES,
+  WIDGET_SIZES,
+  WIDGET_HEIGHTS,
+  calculateNextPosition,
   saveWidgetConfiguration,
   loadWidgetConfiguration,
   resetWidgetConfiguration
@@ -121,7 +124,7 @@ export function DynamicDashboard() {
       title: widgetType.name,
       size: widgetType.defaultSize,
       height: 'normal',
-      position: { x: 0, y: 0 }, // Will be automatically placed
+      position: calculateNextPosition(widgets, widgetType.defaultSize, 'normal'),
       dataSource: (widgetType.settings as { dataSource?: string }).dataSource || 'default',
       settings: widgetType.settings,
       isVisible: true
@@ -297,7 +300,7 @@ export function DynamicDashboard() {
         </div>
       )}
 
-      {/* Widgets Grid - Masonry Layout */}
+      {/* Widgets Grid - CSS Grid Layout */}
       <div className={cn(
         "widget-grid transition-all duration-300"
       )}>
@@ -312,13 +315,9 @@ export function DynamicDashboard() {
             onDrop={(e) => handleDrop(e, index)}
             className={cn(
               "transition-all duration-300 ease-in-out",
-                              // Widget sizes using flex-basis instead of grid
-                widget.size === 'small' && "flex-basis-[calc(25%-1.125rem)] min-w-[300px]",
-                widget.size === 'medium' && "flex-basis-[calc(50%-0.75rem)] min-w-[350px]",
-                widget.size === 'large' && "flex-basis-[calc(50%-0.75rem)] min-w-[400px]",
-                widget.size === 'extra-large' && "flex-basis-[calc(100%-0rem)] min-w-[500px]",
-                // Widget heights using CSS classes
-                `widget-height-${widget.height}`,
+                              // Widget sizes and heights using CSS Grid
+                WIDGET_SIZES[widget.size],
+                WIDGET_HEIGHTS[widget.height],
               isEditMode && "cursor-move hover:shadow-lg",
               draggedWidget === widget.id && "opacity-30 scale-95 z-50",
               dragOverIndex === index && "transform scale-102 ring-2 ring-indigo-400 shadow-xl",

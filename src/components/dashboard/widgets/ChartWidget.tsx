@@ -160,11 +160,11 @@ export function ChartWidget({
   );
 
   const getChartHeight = () => {
-    switch (config.size) {
-      case 'small': return '120px';
-      case 'medium': return '200px';
-      case 'large': return '300px';
-      case 'extra-large': return '400px';
+    switch (config.height) {
+      case 'compact': return '200px';
+      case 'normal': return '500px';
+      case 'tall': return '800px';
+      case 'extra-tall': return '1100px';
       default: return '200px';
     }
   };

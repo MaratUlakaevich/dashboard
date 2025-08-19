@@ -149,51 +149,73 @@ body {
   background: rgba(148, 163, 184, 0.5);
 }
 
-/* Masonry-like layout for widgets */
+/* CSS Grid layout for widgets */
 .widget-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 18rem; /* Фиксированная высота строки 128px */
   gap: 1.5rem;
-  align-items: flex-start;
+  width: 100%;
+  position: relative;
 }
 
 .widget-grid > * {
-  flex-shrink: 0;
+  min-height: 8rem; /* Минимальная высота равна высоте строки */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Widget height classes */
-.widget-height-compact {
-  height: 8rem; /* 128px */
+/* Grid positioning classes - simplified */
+.col-start-1 { grid-column-start: 1; }
+.col-start-2 { grid-column-start: 2; }
+.col-start-3 { grid-column-start: 3; }
+.col-start-4 { grid-column-start: 4; }
+
+.row-start-1 { grid-row-start: 1; }
+.row-start-2 { grid-row-start: 2; }
+.row-start-3 { grid-row-start: 3; }
+.row-start-4 { grid-row-start: 4; }
+.row-start-5 { grid-row-start: 5; }
+.row-start-6 { grid-row-start: 6; }
+.row-start-7 { grid-row-start: 7; }
+.row-start-8 { grid-row-start: 8; }
+
+/* Responsive grid layout */
+@media (max-width: 1200px) {
+  .widget-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-.widget-height-normal {
-  height: 12rem; /* 192px */
+@media (max-width: 900px) {
+  .widget-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.widget-height-tall {
-  height: 16rem; /* 256px */
-}
-
-.widget-height-extra-tall {
-  height: 20rem; /* 320px */
+@media (max-width: 600px) {
+  .widget-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Responsive widget heights */
 @media (max-width: 768px) {
   .widget-height-compact {
-    height: 6rem; /* 96px */
+    min-height: 6rem; /* 96px */
   }
   
   .widget-height-normal {
-    height: 8rem; /* 128px */
+    min-height: 8rem; /* 128px */
   }
   
   .widget-height-tall {
-    height: 12rem; /* 192px */
+    min-height: 12rem; /* 192px */
   }
   
   .widget-height-extra-tall {
-    height: 16rem; /* 256px */
+    min-height: 16rem; /* 256px */
   }
 }
 
@@ -381,6 +403,7 @@ body {
 
 /* Widget Styles */
 .widget-container {
+  height: 100%;
   position: relative;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }

@@ -54,17 +54,17 @@ const COLOR_OPTIONS = [
 ];
 
 const SIZE_OPTIONS: { value: WidgetSize; label: string; description: string }[] = [
-  { value: 'small', label: 'Small', description: '1x1 - Perfect for single metrics' },
-  { value: 'medium', label: 'Medium', description: '2x1 - Good for lists and small charts' },
-  { value: 'large', label: 'Large', description: '2x2 - Ideal for detailed charts' },
-  { value: 'extra-large', label: 'Extra Large', description: '4x2 - Full-width dashboards' }
+  { value: 'small', label: 'Small', description: '1 колонка - Для метрик и статистики' },
+  { value: 'medium', label: 'Medium', description: '2 колонки - Для списков и графиков' },
+  { value: 'large', label: 'Large', description: '3 колонки - Для детальных виджетов' },
+  { value: 'extra-large', label: 'Extra Large', description: '4 колонки - На всю ширину' }
 ];
 
 const HEIGHT_OPTIONS: { value: WidgetHeight; label: string; description: string }[] = [
-  { value: 'compact', label: 'Compact', description: '128px - Perfect for metrics and stats' },
-  { value: 'normal', label: 'Normal', description: '192px - Standard height for most widgets' },
-  { value: 'tall', label: 'Tall', description: '256px - Great for charts and detailed views' },
-  { value: 'extra-tall', label: 'Extra Tall', description: '320px - For complex dashboards' }
+  { value: 'compact', label: 'Compact', description: '1 строка - Компактная высота' },
+  { value: 'normal', label: 'Normal', description: '2 строки - Обычная высота' },
+  { value: 'tall', label: 'Tall', description: '3 строки - Высокая для графиков' },
+  { value: 'extra-tall', label: 'Extra Tall', description: '4 строки - Очень высокая' }
 ];
 
 export function WidgetConfigModal({ isOpen, onClose, widget, onSave }: WidgetConfigModalProps) {
